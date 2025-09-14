@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(go mod init:*)",
+      "Bash(go mod tidy:*)",
+      "Bash(go build:*)",
+      "Bash(go run:*)",
+      "Bash(go test ./...)",
+      "WebSearch",
+      "Bash(dir:*)",
+      "Bash(chmod:*)",
+      "Bash(./execute-transformation.sh:*)",
+      "Bash(make:*)",
+      "Bash(cat:*)",
+      "Bash(go get:*)",
+      "Bash(./chronoslife_ai_fixed.exe:*)",
+      "Bash(./chronoslife_ai_fixed.exe)",
+      "Bash(./standalone_test.exe)",
+      "Bash(chronoslife_ai_final.exe:*)",
+      "Bash(del:*)",
+      "Bash(./chronoslife_simple.exe)",
+      "Bash(./chronoslife_standalone.exe:*)",
+      "Bash(./chronoslife_ai.exe:*)",
+      "Bash(./chronoslife_pure_go.exe:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
