@@ -1,0 +1,139 @@
+# ChronosLife AI Platform - .gitignore
+
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+bin/
+*.out
+
+# Test binary, built with `go test -c`
+*.test
+
+# Output of the go coverage tool
+*.cover
+
+# Go workspace files
+go.work
+
+# Environment files
+.env
+.env.local
+.env.production
+.env.staging
+.env.development
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+logs/
+log/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Data directories (if not committed)
+data/
+uploads/
+models/
+storage/
+
+# Cache
+.cache/
+*.cache
+
+# Dependencies
+vendor/
+
+# Build artifacts
+build/
+dist/
+artifacts/
+
+# Node.js (for web-ui)
+web-ui/node_modules/
+web-ui/dist/
+web-ui/build/
+web-ui/.next/
+web-ui/out/
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# SSL certificates (unless explicitly committed)
+ssl/*.pem
+ssl/*.key
+ssl/*.crt
+
+# Backup files
+*.backup
+*.bak
+
+# Archive directory
+archive/
+
+# Progress tracking (internal use)
+.progress/
+
+# Claude Code specific
+.claude/settings.local.json
+
+# Compiled binaries
+chronoslife_ai.exe
+chronoslife_ai_config.exe
+chronoslife_ai_real.exe
+chronoslife_ai_simple.exe
+chronoslife_ai_standalone.exe
+ai_test_suite.exe
+demo_openrouter.exe
+openrouter_test.exe
+
+# Windows specific
+desktop.ini
+
+# macOS specific
+.AppleDouble
+.LSOverride
+
+# Linux specific
+*~
+
+# Temporary files created by text editors
+*~
+.#*
+#*#
+
+# Compiled executables (multiple platforms)
+chronoslife_ai
+chronoslife_ai_linux
+chronoslife_ai_darwin
+chronoslife_ai_windows
+
+# Docker volumes (if using bind mounts)
+docker-volumes/

@@ -1,0 +1,16 @@
+{
+  "server_port": "8081",
+  "auth_token": "chronoslife-mcp-token-2024",
+  "allowed_origins": ["*"],
+  "rate_limit": 100,
+  "chronos_endpoint": "http://localhost:8080",
+  "metadata": {
+    "name": "ChronosLife AI MCP Server",
+    "version": "1.0.0",
+    "description": "MCP Server for ChronosLife AI Platform - AI-powered life analytics, health predictions, and wellness insights",
+    "author": "ChronosLife AI Team",
+    "capabilities": "life_expectancy_prediction,health_risk_analysis,ai_life_insights,blockchain_milestones,enterprise_wellness,user_profile_management,health_data_tracking",
+    "protocol_version": "2024-11-05",
+    "endpoints": "mcp:http://localhost:8081/mcp/v1,tools:http://localhost:8081/mcp/v1/tools,resources:http://localhost:8081/mcp/v1/resources,prompts:http://localhost:8081/mcp/v1/prompts"
+  }
+}

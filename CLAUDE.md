@@ -4,46 +4,32 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**ChronosLife AI Platform** - A revolutionary AI-powered life analytics platform that transforms from a simple age calculator into a comprehensive life intelligence ecosystem. Features include AI-powered predictive analytics, blockchain-verified identity, health tracking, AR/VR experiences, and enterprise wellness solutions.
+**ChronosLife AI Platform** - A comprehensive AI-powered life analytics platform featuring multi-provider AI integration, CLI interface, and extensible architecture for life intelligence, health analytics, and enterprise wellness solutions.
 
-## 🚀 AGENT MOBILIZATION STATUS: ✅ COMPLETE
+## Key Development Commands
 
-### All Technical Agents Successfully Mobilized
+### Build & Run
+- `make build` - Build application for current platform (outputs to `bin/`)
+- `make run` - Run the application locally
+- `make build-all` - Build for all platforms (Linux, Windows, macOS)
+- `make clean` - Remove build artifacts
 
-**EXECUTED**: `make mobilize-all-agents` - All 7 technical agents mobilized successfully
+### Code Quality
+- `make test` - Run all tests
+- `make lint` - Run golangci-lint
+- `make fmt` - Format code with gofmt
+- `make security` - Run security scans with gosec
 
-**Phase 1 Status**: ✅ FOUNDATION & ARCHITECTURE COMPLETED
-- **Frontend/UI Agent**: React/Fyne dashboard framework established
-- **Backend Developer**: Microservices architecture designed
-- **Mobile Developer**: React Native app structure created
-- **DevOps Specialist**: Kubernetes deployment configured
-- **AI/ML Specialist**: TensorFlow Go integration prepared
-- **Blockchain Developer**: Smart contract architecture designed
-- **Testing/QA Specialist**: Comprehensive testing strategy defined
+### Development
+- `make dev` - Start development server with hot reload (using air)
+- `make deps` - Install dependencies and tidy modules
+- `make benchmark` - Run performance benchmarks
+- `make profile` - Performance profiling
 
-### Progress Tracking System
-- **Location**: `.progress/` directory with phase tracking logs
-- **Phase 1**: All 7 foundation tasks completed ✅
-- **Phase 2**: Ready for integration and intelligence
-- **Phase 3**: Prepared for scaling and launch
-
-### Coordination Commands
-```bash
-# Mobilize all agents
-make mobilize-all-agents
-
-# Track progress
-make track-progress
-
-# Start specific phases
-make start-phase-1  # ✅ Completed
-make start-phase-2  # Ready to execute
-make start-phase-3  # Prepared for launch
-
-# Agent coordination
-make agent-sync     # Synchronize all agents
-make quality-gate   # Validate quality gates
-```
+### AI Configuration Testing
+- Application uses `configs/ai/ai_config.json` for multi-provider AI settings
+- Currently configured with OpenRouter as primary provider (multimodal support)
+- Supports fallback chain: OpenRouter → Ollama → VLLM → NVIDIA → others
 
 ## Agent System Architecture
 
@@ -155,52 +141,61 @@ mobilize-agent frontend-ui "Create health dashboard UI"
 
 ## Architecture Overview
 
-### Core System Components
-```
-ChronosLife AI Platform
-├── AI/ML Engine (TensorFlow Go, ONNX Runtime)
-├── Blockchain Layer (Ethereum, Hyperledger Fabric)
-├── Cloud Infrastructure (Kubernetes, Serverless)
-├── AR/VR Framework (Unity, WebXR)
-├── Enterprise API Gateway
-├── Mobile Applications (iOS, Android)
-└── Web Dashboard (React, Fyne GUI)
-```
+### Current Implementation
+The platform is currently implemented as a monolithic CLI application with extensible architecture:
 
-### Microservices Architecture
-```
-┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐
-│   Life Analytics│  │  Predictive AI  │  │  Blockchain ID  │
-│     Service     │  │     Service     │  │     Service     │
-└─────────────────┘  └─────────────────┘  └─────────────────┘
-┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐
-│   Health Data   │  │  Enterprise API │  │  Mobile Backend │
-│  Integration   │  │     Gateway      │  │     Service     │
-└─────────────────┘  └─────────────────┘  └─────────────────┘
-┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐
-│   AR/VR Life    │  │  Analytics &    │  │  Notification  │
-│ Visualization   │  │  Reporting       │  │     Service     │
-└─────────────────┘  └─────────────────┘  └─────────────────┘
-```
+**Main Application**: `cmd/chronoslife-ai/main.go`
+- CLI interface with menu-driven navigation
+- AI-powered analytics and prediction engine
+- Multi-provider AI integration system
+- Health data management and user profiles
 
-### Database Schema
-- **users**: User profiles and authentication
-- **user_profiles**: Extended user information and preferences
-- **health_data**: Health metrics and medical records
-- **life_goals**: User goals and progress tracking
-- **achievements**: Milestone achievements and NFTs
-- **blockchain_identities**: Digital identity and verification
-- **ai_predictions**: AI-generated insights and predictions
-- **enterprise_clients**: Corporate customer management
+**AI Integration System**:
+- Multi-provider support (OpenAI, Anthropic, OpenRouter, Ollama, VLLM, NVIDIA, etc.)
+- Load balancing and cost optimization
+- Fallback chain for reliability
+- Configuration-driven provider management
+
+**Core Components**:
+- `AIPredictionEngine` interface for AI predictions
+- `UserProfile` and `HealthData` structures
+- Provider management system with HTTP clients
+- Configuration loading from `configs/ai/ai_config.json`
+
+### Project Structure
+```
+chronoslife-ai/
+├── cmd/chronoslife-ai/          # Main application entry point
+│   └── main.go                  # CLI application with AI integration
+├── internal/                    # Private application code
+│   ├── ai/                      # AI/ML engine components
+│   ├── api/                     # HTTP API handlers and routes
+│   ├── blockchain/              # Blockchain integration
+│   ├── config/                  # Configuration management
+│   ├── enterprise/              # Business logic and services
+│   └── models/                  # Data models and structures
+├── pkg/                         # Public library code
+│   ├── handlers/                # Reusable handlers
+│   ├── services/                # Business services
+│   └── utils/                   # Utility functions
+├── configs/ai/                  # AI provider configurations
+│   └── ai_config.json          # Multi-provider AI settings
+├── deploy/                      # Deployment configurations
+├── docs/                        # Documentation
+├── test/                        # Test files
+├── integration/                 # Integration tests
+├── scripts/                     # Build and deployment scripts
+└── web-ui/                      # Frontend React application
+```
 
 ### Technology Stack
-- **Backend**: Go 1.21+, Fyne GUI, gRPC, REST APIs
-- **AI/ML**: TensorFlow Go, ONNX Runtime, custom ML models
-- **Blockchain**: Ethereum, Hyperledger Fabric, smart contracts
-- **Database**: SQLite (development), PostgreSQL (production), Redis (caching)
-- **Frontend**: React (web), Fyne (desktop), React Native (mobile)
-- **DevOps**: Docker, Kubernetes, GitHub Actions, Prometheus
-- **Monitoring**: New Relic, DataDog, custom metrics
+- **Backend**: Go 1.21+, REST APIs, CLI interface
+- **AI Integration**: Multi-provider HTTP clients, JSON-based configuration
+- **Configuration**: Viper for config management, JSON provider configs
+- **Database**: Planned SQLite (development), PostgreSQL (production)
+- **Frontend**: React (web-ui directory, planned enhancement)
+- **Testing**: Testify, Ginkgo/Gomega for test suites
+- **Build**: Make-based build system with cross-platform support
 
 ## Key Features
 
@@ -370,9 +365,8 @@ ChronosLife AI Platform
 
 ### Prerequisites
 - Go 1.21 or higher
-- Docker and Docker Compose
-- Kubernetes cluster (for production)
-- AWS/Azure/GCP account (for cloud deployment)
+- Make (build system)
+- Git
 
 ### Quick Start
 ```bash
@@ -383,51 +377,73 @@ cd chronoslife-ai
 # Install dependencies
 make deps
 
-# Run development server
-make dev
+# Build and run
+make build
+./bin/chronoslife-ai        # or `make run`
 
 # Run tests
 make test
 
-# Build application
-make build
+# Format and lint
+make fmt
+make lint
 ```
 
-### Development Setup
+### AI Configuration
+1. Edit `configs/ai/ai_config.json` to configure AI providers
+2. Add your API keys for desired providers
+3. Adjust the fallback chain and load balancing as needed
+4. Set `enabled: true` for providers you want to use
+
+### Development Workflow
 ```bash
-# Set up environment
-cp .env.example .env
-# Edit .env with your configuration
+# Development with hot reload
+make dev                    # Requires air (live reload)
 
-# Initialize database
-make migrate-up
-make seed-db
+# Run single test
+go test ./internal/ai/...   # Test specific package
 
-# Start development services
-docker-compose up -d
+# Build for specific platform
+make build-linux           # Linux
+make build-windows         # Windows
+make build-darwin          # macOS
 
-# Run AI model training (optional)
-make train-models
+# Security scanning
+make security              # Run gosec
 ```
 
-## Communication and Collaboration
+### Current State
+- ✅ CLI application with AI integration
+- ✅ Multi-provider AI configuration system
+- ✅ Basic project structure and build system
+- 🔄 AI inference engine implementation
+- 🔄 Database integration
+- 🔄 API endpoints development
+- 🔄 Web UI integration
 
-### Project Communication
-- **Slack**: #chronoslife-dev, #chronoslife-ai, #chronoslife-ops
-- **GitHub Issues**: Bug reports, feature requests, tasks
-- **Confluence**: Documentation, specifications, meeting notes
-- **Jira**: Project management and tracking
+## Development Guidelines
 
-### Agent Coordination
-- **Daily Standups**: 15-minute sync for all active agents
-- **Weekly Planning**: Monday planning sessions for roadmap alignment
-- **Technical Reviews**: Friday code and architecture reviews
-- **Retrospectives**: Monthly process improvement sessions
+### Code Organization
+- **Main Application**: Keep CLI logic in `cmd/chronoslife-ai/main.go`
+- **Internal Packages**: Use `internal/` for private application code
+- **Public Libraries**: Use `pkg/` for reusable, public code
+- **Configuration**: Store configs in `configs/` with proper environment separation
+- **Tests**: Place test files in `test/` and `integration/` directories
 
-### Decision Making
-- **Technical Decisions**: Lead architect has final say
-- **Business Decisions**: Product strategy has final say
-- **Design Decisions**: Frontend UI has final say
-- **Security Decisions**: DevOps and testing QA collaborate
+### AI Integration
+- **Provider Configuration**: Use `configs/ai/ai_config.json` for all AI provider settings
+- **Interface Compliance**: Implement the `AIPredictionEngine` interface for new AI providers
+- **Error Handling**: Implement proper fallback mechanisms when AI providers fail
+- **Configuration Loading**: Use Viper for configuration management with environment variable support
 
-This project represents a revolutionary transformation from a simple age calculator to a comprehensive AI-powered life analytics platform. The agent-based development approach enables parallel execution of complex, multi-domain tasks while maintaining coordination and quality standards.
+### Build System
+- **Make Targets**: Use the provided Make targets for consistent builds
+- **Cross-Platform**: All builds support Linux, Windows, and macOS
+- **Dependencies**: Use `make deps` to install and tidy Go modules
+- **Clean Builds**: Use `make clean` before building different platforms
+
+### Testing Strategy
+- **Unit Tests**: Place in the same directory as the code being tested
+- **Integration Tests**: Use the `integration/` directory
+- **Test Coverage**: Aim for 80%+ coverage for core functionality
+- **AI Testing**: Mock AI responses for reliable testing

@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  # Ollama only - Lightweight local LLM setup
+  ollama:
+    image: ollama/ollama:latest
+    container_name: chronoslife-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - ollama-network
+    restart: unless-stopped
+    environment:
+      - OLLAMA_HOST=0.0.0.0
+
+  # Model puller service
+  model-puller:
+    image: ollama/ollama:latest
+    depends_on:
+      - ollama
+    networks:
+      - ollama-network
+    volumes:
+      - ollama_data:/root/.ollama
+    command: >
+      sh -c "
+        echo 'Waiting for Ollama to start...' &&
+        sleep 10 &&
+        echo 'Pulling models...' &&
+        ollama pull llama2 &&
+        ollama pull mistral &&
+        ollama pull codellama &&
+        echo 'Models pulled successfully!'
+      "
+
+volumes:
+  ollama_data:
+
+networks:
+  ollama-network:
+    driver: bridge

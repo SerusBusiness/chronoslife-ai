@@ -21,9 +21,20 @@
       "Bash(./chronoslife_simple.exe)",
       "Bash(./chronoslife_standalone.exe:*)",
       "Bash(./chronoslife_ai.exe:*)",
-      "Bash(./chronoslife_pure_go.exe:*)"
+      "Bash(./chronoslife_pure_go.exe:*)",
+      "Bash(go test:*)",
+      "Bash(./ai_test_suite.exe:*)",
+      "Bash(./chronoslife_ai_real.exe --help)",
+      "Bash(mkdir:*)",
+      "Bash(timeout:*)",
+      "Bash(sed:*)",
+      "Bash(golangci-lint:*)",
+      "Bash(tree:*)",
+      "Bash(go mod:*)",
+      "Bash(curl:*)"
     ],
     "deny": [],
-    "ask": []
+    "ask": [],
+    "defaultMode": "acceptEdits"
   }
 }

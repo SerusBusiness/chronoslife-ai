@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "chronoslife-ai": {
+      "command": "go",
+      "args": ["run", "./cmd/mcp-server/main.go"],
+      "env": {
+        "CHRONOSLIFE_CONFIG": "./configs/mcp_server.json"
+      }
+    }
+  }
+}

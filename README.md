@@ -1,79 +1,98 @@
 # 🚀 ChronosLife AI Platform
 
-A revolutionary AI-powered life intelligence platform that transforms from a simple age calculator into a comprehensive life analytics ecosystem. Features predictive analytics, blockchain-verified identity, health tracking, and enterprise wellness solutions.
+A comprehensive AI-powered life analytics platform featuring multi-provider AI integration, CLI interface, and extensible architecture for life intelligence, health analytics, and enterprise wellness solutions.
 
-## 🌟 Features
+## 🌟 Current Features
 
-### AI-Powered Analytics
-- **Life Expectancy Prediction**: ML-based longevity forecasting
-- **Health Risk Assessment**: Predictive health risk analysis
-- **Career Path Prediction**: AI-powered career guidance
-- **Financial Outlook**: Financial planning and forecasting
-- **Personalized Recommendations**: AI-driven life optimization
+### Multi-Provider AI Integration
+- **10+ AI Providers**: OpenAI, Anthropic, OpenRouter, Ollama, VLLM, NVIDIA, and more
+- **Smart Load Balancing**: Cost-optimized AI provider selection
+- **Fallback Chain**: Automatic provider switching for reliability
+- **Multimodal Support**: Image and text processing capabilities
+- **Configuration-Driven**: JSON-based provider management
 
-### Blockchain Integration
-- **Digital Identity**: Self-sovereign identity management
-- **Milestone NFTs**: Achievement tokenization
-- **Verified Credentials**: Educational and professional verification
-- **Smart Contracts**: Automated milestone verification
-- **NFT Marketplace**: Achievement trading and showcase
+### CLI Interface
+- **Interactive Menu System**: User-friendly command-line navigation
+- **AI Analytics Dashboard**: Real-time insights and predictions
+- **Health Data Management**: User profiles and health metrics
+- **Enterprise Features**: Corporate wellness and reporting
+- **Extensible Architecture**: Plugin-based system for future enhancements
 
-### Health Integration
-- **Wearable Integration**: Apple Watch, Fitbit, Garmin
-- **Medical Records**: HIPAA-compliant health data management
+### Developer Experience
+- **Cross-Platform Build System**: Linux, Windows, macOS support
+- **Comprehensive Testing**: Unit and integration test frameworks
+- **Modern Go Architecture**: Clean project structure with best practices
+- **API-First Design**: RESTful APIs ready for web integration
+- **Configuration Management**: Environment-specific configurations
+
+### Planned Features
+- **Web UI**: React-based dashboard interface
+- **Mobile Apps**: iOS and Android applications
+- **Database Integration**: SQLite and PostgreSQL support
+- **Blockchain Features**: Digital identity and NFT achievements
 - **Real-time Analytics**: Live health monitoring and insights
-- **Preventive Care**: AI-powered health recommendations
-- **Wellness Scoring**: Comprehensive health assessment
-
-### Enterprise Solutions
-- **Corporate Wellness**: Employee wellness programs
-- **HR Integration**: Workforce analytics and insights
-- **API Access**: Enterprise-grade API platform
-- **Compliance Dashboard**: Regulatory compliance management
-- **Custom Reporting**: Business intelligence and analytics
 
 ## 🏗️ Architecture
 
 ### Technology Stack
-- **Backend**: Go 1.21+ (Pure Go - No external dependencies)
-- **Database**: SQLite (development), PostgreSQL (production)
-- **Deployment**: Docker, Multi-stage builds
-- **Monitoring**: Health checks, metrics, logging
-- **Security**: Non-root user, encrypted connections
+- **Backend**: Go 1.21+ with comprehensive module ecosystem
+- **AI Integration**: Multi-provider HTTP clients with JSON configuration
+- **Build System**: Make-based with cross-platform compilation
+- **Testing**: Testify, Ginkgo/Gomega with comprehensive coverage
+- **Configuration**: Viper with environment variable support
+- **Architecture**: Clean project structure following Go best practices
 
-### Microservices Architecture
+### Current Architecture
 ```
-┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐
-│   Life Analytics│  │  Predictive AI  │  │  Blockchain ID  │
-│     Service     │  │     Service     │  │     Service     │
-└─────────────────┘  └─────────────────┘  └─────────────────┘
-┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐
-│   Health Data   │  │  Enterprise API │  │  Mobile Backend │
-│  Integration   │  │     Gateway      │  │     Service     │
-└─────────────────┘  └─────────────────┘  └─────────────────┘
+ChronosLife AI Platform (CLI-Based)
+├── Main Application (cmd/chronoslife-ai/main.go)
+│   ├── Interactive CLI Interface
+│   ├── AI-Powered Analytics Engine
+│   ├── Multi-Provider AI Integration
+│   └── User & Health Data Management
+├── Configuration System (configs/ai/)
+│   ├── Provider Management
+│   ├── Load Balancing
+│   └── Fallback Chain Configuration
+├── Extensible Architecture
+│   ├── Internal Packages (internal/)
+│   ├── Public Libraries (pkg/)
+│   └── Plugin-Based Feature System
+└── Build & Deployment
+    ├── Cross-Platform Compilation
+    ├── Comprehensive Testing
+    └── Docker Container Support
 ```
 
 ## 🚀 Quick Start
 
 ### Prerequisites
 - Go 1.21 or higher
-- Docker and Docker Compose
-- Git and SSH keys for GitHub
+- Make (build system)
+- Git
 
 ### Local Development
 ```bash
 # Clone repository
-git clone git@github.com:kittisak-m/chronoslife-ai.git
+git clone <repository-url>
 cd chronoslife-ai
 
+# Install dependencies
+make deps
+
 # Build and run
-go run chronoslife_ai.go
+make build
+./bin/chronoslife-ai
 
-# Or use the simple version
-go run chronoslife_ai_simple.go
+# Or run directly
+make run
 
-# Build executables
-go build -o chronoslife_ai.exe chronoslife_ai.go
+# Run tests
+make test
+
+# Format and lint code
+make fmt
+make lint
 ```
 
 ### Docker Deployment
@@ -92,61 +111,88 @@ docker-compose up -d
 
 ```
 chronoslife-ai/
-├── chronoslife_ai.go           # Main revolutionary platform
-├── chronoslife_ai_fixed.go     # Pure Go implementation
-├── chronoslife_ai_simple.go    # Simple version
-├── chronoslife_pure_go.go      # Pure Go version
-├── standalone.go               # Minimal executable
-├── go.mod                     # Go modules
-├── go.sum                     # Go module checksums
-├── Dockerfile                 # Docker configuration
-├── CLAUDE.md                  # Claude Code instructions
-└── README.md                  # This file
+├── cmd/                        # Application entry points
+│   └── chronoslife-ai/         # Main CLI application
+├── internal/                   # Private application code
+│   ├── ai/                    # AI/ML engine components
+│   ├── api/                   # HTTP API handlers and routes
+│   ├── blockchain/             # Blockchain integration
+│   ├── config/                # Configuration management
+│   ├── enterprise/             # Business logic and services
+│   └── models/                # Data models and structures
+├── pkg/                        # Public library code
+│   ├── handlers/              # Reusable handlers
+│   ├── services/              # Business services
+│   └── utils/                 # Utility functions
+├── configs/                    # Configuration files
+│   └── ai/                    # AI provider configurations
+├── deploy/                     # Deployment configurations
+│   ├── docker/                # Docker configurations
+│   └── grafana/               # Monitoring dashboards
+├── docs/                       # Documentation
+│   ├── api/                   # API documentation
+│   ├── architecture/          # System architecture
+│   ├── deployment/            # Deployment guides
+│   └── development/           # Development guides
+├── test/                       # Test files
+├── integration/                # Integration tests
+├── scripts/                    # Build and deployment scripts
+├── web-ui/                     # Frontend React application
+├── go.mod                      # Go modules
+├── go.sum                      # Go module checksums
+├── .gitignore                  # Git ignore rules
+├── .env.example               # Environment template
+├── Makefile                    # Build automation
+├── Dockerfile                  # Docker configuration
+└── README.md                   # This file
 ```
-
-## 🛠️ Available Executables
-
-### Full Revolutionary Platform
-- **chronoslife_ai.exe** (8.1MB): Complete platform with AI analytics, blockchain features, and enterprise wellness
-- **chronoslife_pure_go.exe** (8.1MB): Pure Go implementation with same features
-
-### Lightweight Versions
-- **chronoslife_simple.exe** (2.3MB): Simple version with core features display
-- **chronoslife_standalone.exe** (2.2MB): Minimal executable for basic functionality
 
 ## 🎯 CLI Interface
 
-The main platform provides an 8-menu system:
+The main platform provides an interactive menu system:
 
 1. 🧠 AI Life Analytics
 2. 🔒 Blockchain Digital Identity
 3. 🏥 Health Dashboard
 4. 🏢 Enterprise Wellness Portal
 5. 🌐 API Console
-6. ⚡ System Metrics
-7. 🚀 Start API Server
-8. 📊 Generate Comprehensive Report
+6. 🚀 Start API Server
 0. ❌ Exit
+
+The CLI interface provides:
+- **AI-powered analytics** with multi-provider support
+- **Health data management** and user profiles
+- **Enterprise features** for corporate wellness
+- **Configuration management** for AI providers
+- **Extensible architecture** for future enhancements
 
 ## 🔧 Configuration
 
+### AI Provider Configuration
+The platform uses `configs/ai/ai_config.json` for managing AI providers:
+
+**Currently Enabled Providers:**
+- **OpenRouter**: Primary provider with multimodal support
+- **Ollama**: Local AI server for development
+- **9 additional providers**: OpenAI, Anthropic, NVIDIA, VLLM, and others
+
+**Key Features:**
+- **Load Balancing**: Cost-optimized provider selection
+- **Fallback Chain**: Automatic provider switching
+- **Multimodal Support**: Image and text processing
+- **Rate Limiting**: Configurable request limits
+- **Cost Monitoring**: Usage tracking and budgeting
+
 ### Environment Variables
 ```bash
-CHRONOSLIFE_ENV=production
+# Application settings
+CHRONOSLIFE_ENV=development
+CHRONOSLIFE_DEBUG=true
 CHRONOSLIFE_PORT=8080
-CHRONOSLIFE_DB_PATH=/app/data/chronoslife.db
-CHRONOSLIFE_LOG_LEVEL=info
-CHRONOSLIFE_ENABLE_METRICS=true
-```
 
-### SSH Configuration
-Add to `~/.ssh/config`:
-```ssh-config
-Host github.com
-    HostName github.com
-    User git
-    IdentityFile ~/.ssh/id_ed25519
-    IdentitiesOnly yes
+# AI provider API keys (set in ai_config.json)
+AI_API_KEY=your_api_key_here
+AI_MODEL=meta-llama/llama-4-maverick:free
 ```
 
 ## 📊 Performance Metrics

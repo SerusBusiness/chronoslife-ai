@@ -1,0 +1,161 @@
+# ChronosLife AI Platform - Scaling Configuration
+# ===================================================
+
+# Development Environment (Single Node)
+services:
+  chronoslife-ai:
+    deploy:
+      replicas: 1
+      resources:
+        limits:
+          memory: 2G
+          cpus: 1.0
+        reservations:
+          memory: 1G
+          cpus: 0.5
+  
+  ollama:
+    deploy:
+      replicas: 1
+      resources:
+        limits:
+          memory: 4G
+          cpus: 1.0
+        reservations:
+          memory: 2G
+          cpus: 0.5
+  
+  vllm:
+    deploy:
+      replicas: 1
+      resources:
+        limits:
+          memory: 8G
+          cpus: 2.0
+        reservations:
+          memory: 4G
+          cpus: 1.0
+
+# Production Environment (Small Scale)
+services:
+  chronoslife-ai:
+    deploy:
+      replicas: 3
+      resources:
+        limits:
+          memory: 4G
+          cpus: 2.0
+        reservations:
+          memory: 2G
+          cpus: 1.0
+      update_config:
+        parallelism: 1
+        delay: 10s
+        failure_action: rollback
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+  
+  ollama:
+    deploy:
+      replicas: 2
+      resources:
+        limits:
+          memory: 8G
+          cpus: 2.0
+        reservations:
+          memory: 4G
+          cpus: 1.0
+  
+  vllm:
+    deploy:
+      replicas: 2
+      resources:
+        limits:
+          memory: 16G
+          cpus: 4.0
+        reservations:
+          memory: 8G
+          cpus: 2.0
+
+# Production Environment (Large Scale)
+services:
+  chronoslife-ai:
+    deploy:
+      replicas: 5
+      resources:
+        limits:
+          memory: 8G
+          cpus: 4.0
+        reservations:
+          memory: 4G
+          cpus: 2.0
+      update_config:
+        parallelism: 2
+        delay: 10s
+        failure_action: rollback
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+  
+  ollama:
+    deploy:
+      replicas: 3
+      resources:
+        limits:
+          memory: 16G
+          cpus: 4.0
+        reservations:
+          memory: 8G
+          cpus: 2.0
+  
+  vllm:
+    deploy:
+      replicas: 3
+      resources:
+        limits:
+          memory: 32G
+          cpus: 8.0
+        reservations:
+          memory: 16G
+          cpus: 4.0
+
+# High Availability Configuration
+services:
+  chronoslife-ai:
+    deploy:
+      replicas: 5
+      placement:
+        constraints:
+          - node.role == worker
+      update_config:
+        parallelism: 2
+        delay: 10s
+        failure_action: rollback
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+  
+  nginx:
+    deploy:
+      replicas: 2
+      placement:
+        constraints:
+          - node.role == worker
+  
+  postgres:
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+  
+  redis:
+    deploy:
+      replicas: 3
+      placement:
+        constraints:
+          - node.role == worker
